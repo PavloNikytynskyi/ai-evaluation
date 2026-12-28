@@ -38,7 +38,7 @@ dataset = EvaluationDataset(
 
 # Initialize metric
 task_completion = TaskCompletionMetric(threshold=0.7, model="gpt-4o")
-tool_correctness = ToolCorrectnessMetric(threshold=0.7, model="gpt-4o")
+tool_correctness = ToolCorrectnessMetric()
 
 # Loop through dataset
 # run_async=False: support_agent() starts its own event loop with asyncio.run(),
