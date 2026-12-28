@@ -60,7 +60,7 @@ def get_refund_policy(category: str) -> str:
 # ---------------------------------------------------------------------------
 # The agent — a LangGraph ReAct agent powered by Claude.
 # ---------------------------------------------------------------------------
-llm = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)
+llm = ChatAnthropic(model_name="claude-sonnet-4-6", temperature=0,timeout=30, stop=None)
 
 agent = create_agent(
     model=llm,

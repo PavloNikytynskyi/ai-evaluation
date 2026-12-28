@@ -19,9 +19,7 @@ without ever touching this file again.
 
 import asyncio
 import os
-
-import nest_asyncio
-nest_asyncio.apply()
+import sys
 
 from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
@@ -35,7 +33,7 @@ from langchain.agents import create_agent
 from deepeval.integrations.langchain import CallbackHandler
 from deepeval.tracing.context import update_current_trace
 
-
+from deepeval.tracing import observe
 # ---------------------------------------------------------------------------
 # Same fake data as agent_plain.py.
 # ---------------------------------------------------------------------------
@@ -76,13 +74,13 @@ def get_refund_policy(category: str) -> str:
 # ---------------------------------------------------------------------------
 # Same agent as agent_plain.py.
 # ---------------------------------------------------------------------------
-llm = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)
+llm = ChatAnthropic(model_name="claude-sonnet-4-6", temperature=0,timeout=30, stop=None) 
 
 # Load one extra tool from the MCP server at startup and merge it in.
 _mcp_tools = asyncio.run(
     MultiServerMCPClient({
         "shopease": {
-            "command": "python",
+            "command": sys.executable,
             "args": [os.path.join(os.path.dirname(os.path.abspath(__file__)), "mcp_server.py")],
             "transport": "stdio",
         }
