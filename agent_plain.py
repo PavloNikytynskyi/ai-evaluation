@@ -45,7 +45,10 @@ def get_order_status(order_id: str) -> str:
     order = ORDERS.get(order_id.upper())
     if not order:
         return f"No order found with ID {order_id}."
-    return f"Order {order_id} is {order['status']}. ETA: {order['eta']}."
+    return (
+        f"Order {order_id} is {order['status']}. ETA: {order['eta']}. "
+        f"Category: {order['category']}."
+    )
 
 
 @tool
@@ -68,7 +71,11 @@ agent = create_agent(
     system_prompt=(
         "You are a friendly customer-support agent. "
         "Use the available tools to answer order and refund questions. "
-        "Keep replies short and helpful."
+        "Keep replies short and helpful: at most 3 short sentences, "
+        "plain text, no lists or emojis. "
+        "Don't end with an offer of further help. "
+        "For questions about a specific order, always call get_order_status "
+        "first: it returns the category needed for the refund policy."
     ),
 )
 
